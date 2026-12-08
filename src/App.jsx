@@ -94,7 +94,7 @@ export default function App() {
   return (
     <div className={`page ${lang}`}>
       <header className="nav" id="home">
-        <a className="logo" href="#home"><img src="/sofas/logo.png" alt="SYLBET" /><span>SYLBET</span></a>
+        <a className="logo" href="#home"><img src="/logo.png" alt="SYLBET" /><span>SYLBET</span></a>
         <nav className="links">
           <a href="#home">{t.nav.home}</a>
           <a href="#catalog">{t.nav.catalog}</a>
@@ -150,15 +150,13 @@ export default function App() {
           <b>{t.types}:</b>
           {t.typeList.map((x) => <span key={x}>{x}</span>)}
         </div>
-        <img className="mark" src="/sofas/logo.png" alt="" />
+        <img className="mark" src="/logo.png" alt="" />
       </section>
 
       <section className="quote">
         <span className="qmark">“</span>
         <div>
           <p>{t.quote}</p>
-          <small>{t.quoteBy}</small>
-          <ul>{t.feats.map((f) => <li key={f}>{f}</li>)}</ul>
         </div>
       </section>
 
@@ -167,7 +165,7 @@ export default function App() {
       <footer className="foot" id="contact">
         <div className="foot-in">
           <div className="fbrand">
-            <img src="/sofas/logo.png" alt="SYLBET" />
+            <img src="/logo.png" alt="SYLBET" />
             <p>{t.footer}</p>
           </div>
           <div>
