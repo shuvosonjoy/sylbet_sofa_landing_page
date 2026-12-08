@@ -1,10 +1,28 @@
 // ====== EDIT THIS FILE to change contact info, titles and text ======
 
 export const CONTACT = {
-  whatsapp: "8801XXXXXXXXX", // country code + number, no + or spaces
-  phoneDisplay: "01XXX-XXXXXX",
-  facebook: "https://facebook.com/your-page",
+  whatsapp: "8801985753902", // country code + number, no + or spaces
+  phone: "+8801985753902",
+  phoneDisplay: "01985-753902",
+  facebook: "https://www.facebook.com/sylbets",
 };
+
+export const CATS = [
+  { id: "all", en: "All", bn: "সব" },
+  { id: "carpet", en: "Carpet", bn: "Carpet" },
+  { id: "beni", en: "Beni Box", bn: "Beni Box" },
+  { id: "box", en: "Box", bn: "Box" },
+  { id: "surjo", en: "Surjo Carpet", bn: "Surjo Carpet" },
+  { id: "bentu", en: "Bentu", bn: "Bentu" },
+];
+
+const catOf = (f) =>
+  f.startsWith("surjo-carpet") ? "surjo"
+  : f.startsWith("beni-box") ? "beni"
+  : f.startsWith("bentu") ? "bentu"
+  : f.startsWith("carpet") ? "carpet"
+  : f.startsWith("box") ? "box"
+  : "other";
 
 // One line per photo, in the order they appear in the slider.
 // To add a sofa: put the image in /public/sofas/ and add a line here.
@@ -41,52 +59,66 @@ const PHOTOS = [
 
 export const SOFAS = PHOTOS.map((p) => ({
   src: `/sofas/${p.file}`,
+  cat: catOf(p.file),
   title: { en: p.en, bn: p.bn },
 }));
 
+export const HERO_IMG = "/sofas/carpet-sofa-set-2-2-1-with-table.jpg";
+export const BANNER_IMG = "/sofas/beni-box-sofa-set-2-2-1-with-table.jpg";
+
 export const TEXT = {
-  en: {
-    brand: "SYLBET",
-    heroTag: "Handmade Cane Furniture",
-    heroTitle: "Cane Sofa Collection",
-    heroSub: "Every design we make, in one place. Swipe to see them all.",
-    cta: "Order on WhatsApp",
-    ctaCall: "Call Now",
-    count: (i, n) => `${i} / ${n}`,
-    whyTitle: "Why SYLBET Cane Sofa",
-    features: [
-      { icon: "🌿", t: "100% Cane Made", d: "Real cane, handwoven by skilled craftsmen." },
-      { icon: "🚚", t: "Delivery All Over Bangladesh", d: "We deliver to every district, safely packed." },
-      { icon: "🪑", t: "Strong & Long Lasting", d: "Solid frame built for everyday family use." },
-      { icon: "🛋️", t: "Soft Foam Cushion", d: "Comfortable seating with your choice of cushion." },
-      { icon: "🎨", t: "Many Designs", d: "2-seater, 3-seater, full sets and armchairs." },
-      { icon: "🏠", t: "Fits Any Space", d: "Living room, balcony, garden or office." },
-    ],
-    orderTitle: "Ready to order?",
-    orderSub: "Message us the design you like and we will reply with details.",
-    footer: "Handmade in Sylhet, Bangladesh",
-    msg: "Hello SYLBET, I want to know about the cane sofa.",
-  },
   bn: {
-    brand: "SYLBET",
-    heroTag: "হ্যান্ডমেড বেতের ফার্নিচার",
-    heroTitle: "বেতের সোফা কালেকশন",
-    heroSub: "আমাদের সব ডিজাইন এক জায়গায়। স্লাইড করে সবগুলো দেখুন।",
-    cta: "হোয়াটসঅ্যাপে অর্ডার করুন",
-    ctaCall: "কল করুন",
-    count: (i, n) => `${i} / ${n}`,
-    whyTitle: "কেন SYLBET বেতের সোফা",
-    features: [
-      { icon: "🌿", t: "১০০% বেত দিয়ে তৈরি", d: "দক্ষ কারিগরের হাতে বোনা আসল বেত।" },
-      { icon: "🚚", t: "সারা বাংলাদেশে ডেলিভারি", d: "সব জেলায় নিরাপদ প্যাকিংয়ে ডেলিভারি।" },
-      { icon: "🪑", t: "মজবুত ও টেকসই", d: "প্রতিদিনের ব্যবহারের জন্য শক্ত ফ্রেম।" },
-      { icon: "🛋️", t: "নরম ফোম কুশন", d: "আরামদায়ক বসা, পছন্দমতো কুশন।" },
-      { icon: "🎨", t: "অনেক ডিজাইন", d: "২ সিটার, ৩ সিটার, ফুল সেট ও সিঙ্গেল চেয়ার।" },
-      { icon: "🏠", t: "যেকোনো জায়গায় মানানসই", d: "ড্রয়িংরুম, বারান্দা, বাগান বা অফিস।" },
+    nav: { home: "হোম", catalog: "কালেকশন", about: "আমাদের কথা", contact: "যোগাযোগ" },
+    headline: "প্রতিটি সোফার একটি গল্প আছে",
+    catalogTitle: "আমাদের কালেকশন",
+    more: "আরও দেখুন",
+    less: "কম দেখুন",
+    aboutTitle: "আমাদের কথা",
+    about: [
+      "\"সন্ধ্যার চা, বারান্দার বাতাস, আর পাশে প্রিয় মানুষ...\" ❤️",
+      "এই মুহূর্তগুলোর জন্য দরকার একটু আরাম, একটু নিজের মতো করে সাজানো কোণ।",
+      "আমাদের কারিগরের হাতে বোনা প্রতিটি বেতের সোফায় মিশে আছে ঘাম, যত্ন আর ভালোবাসা। মেশিনে নয়, মন দিয়ে হাতে তৈরি। 🤍",
+      "আজ যে সোফায় বসে আপনি হাসবেন, কাল সেখানেই বড় হবে আপনার সন্তানের গল্প।",
     ],
-    orderTitle: "অর্ডার করতে চান?",
-    orderSub: "পছন্দের ডিজাইনটি আমাদের জানান, আমরা বিস্তারিত জানিয়ে দেব।",
+    types: "বেতের সোফা ২ সিটার",
+    typeList: ["BENI BOX", "CARPET", "BOX", "SURJO CARPET", "BENTU"],
+    quote: "মেশিনে নয়, মন দিয়ে হাতে তৈরি।",
+    quoteBy: "— SYLBET কারিগর",
+    feats: ["১০০% বেত দিয়ে তৈরি", "সারা বাংলাদেশে ডেলিভারি", "মজবুত ও টেকসই", "নরম ফোম কুশন"],
+    quick: "দ্রুত লিংক",
+    find: "আমাদের খুঁজুন",
+    order: "অর্ডার করুন",
+    orderText: "পছন্দের ডিজাইনটি আমাদের জানান, আমরা বিস্তারিত জানিয়ে দেব।",
+    wa: "হোয়াটসঅ্যাপে অর্ডার",
+    call: "কল করুন",
     footer: "সিলেট, বাংলাদেশে হাতে তৈরি",
-    msg: "আসসালামু আলাইকুম, আমি বেতের সোফা সম্পর্কে জানতে চাই।",
+    msg: (t) => t ? `আসসালামু আলাইকুম, আমি "${t}" সোফাটি সম্পর্কে জানতে চাই।` : "আসসালামু আলাইকুম, আমি বেতের সোফা সম্পর্কে জানতে চাই।",
+  },
+  en: {
+    nav: { home: "Home", catalog: "Catalog", about: "About", contact: "Contact" },
+    headline: "Every sofa has a story",
+    catalogTitle: "Our Catalog",
+    more: "Show more",
+    less: "Show less",
+    aboutTitle: "About Us",
+    about: [
+      "\"Evening tea, the balcony breeze, and your favourite person beside you...\" ❤️",
+      "Moments like these need a little comfort, a corner arranged your own way.",
+      "Every cane sofa woven by our craftsmen carries sweat, care and love. Made by hand, with heart, not by machine. 🤍",
+      "The sofa where you laugh today is where your child's stories will grow tomorrow.",
+    ],
+    types: "Cane Sofa 2-Seater",
+    typeList: ["BENI BOX", "CARPET", "BOX", "SURJO CARPET", "BENTU"],
+    quote: "Made by hand, with heart, not by machine.",
+    quoteBy: "— SYLBET craftsmen",
+    feats: ["100% real cane", "Delivery all over Bangladesh", "Strong & long lasting", "Soft foam cushion"],
+    quick: "Quick Links",
+    find: "Find Us",
+    order: "Order",
+    orderText: "Tell us the design you like and we will reply with details.",
+    wa: "Order on WhatsApp",
+    call: "Call Now",
+    footer: "Handmade in Sylhet, Bangladesh",
+    msg: (t) => t ? `Hello SYLBET, I want to know about "${t}".` : "Hello SYLBET, I want to know about the cane sofa.",
   },
 };
